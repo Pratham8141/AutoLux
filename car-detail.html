@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - LuxeDrive</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><a href="index.html">LuxeDrive</a></h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="cars.html">Cars</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Car Detail Section -->
+    <section class="car-detail">
+        <div class="container">
+            <div class="car-detail-content">
+                <!-- Image Gallery -->
+                <div class="car-gallery">
+                    <div class="main-image">
+                        <img id="main-car-image" src="" alt="Car Image">
+                    </div>
+                    <div class="thumbnail-images">
+                        <div class="thumbnails" id="thumbnails">
+                            <!-- Thumbnails will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Information -->
+                <div class="car-info">
+                    <div class="car-header">
+                        <h1 class="car-title" id="car-title">Loading...</h1>
+                        <div class="car-price" id="car-price">$0/day</div>
+                    </div>
+
+                    <div class="car-specifications">
+                        <h3>Specifications</h3>
+                        <div class="specs-grid" id="specs-grid">
+                            <!-- Specs will be loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="car-description">
+                        <h3>Description</h3>
+                        <p id="car-description">Loading description...</p>
+                    </div>
+
+                    <div class="car-features">
+                        <h3>Features</h3>
+                        <ul id="car-features-list">
+                            <!-- Features will be loaded dynamically -->
+                        </ul>
+                    </div>
+
+                    <div class="booking-actions">
+                        <button class="book-now-btn" id="book-now-btn">
+                            <span>Book Now</span>
+                            <i class="fas fa-calendar-check"></i>
+                        </button>
+                        <button class="back-btn" onclick="history.back()">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Back to Cars</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LuxeDrive</h3>
+                    <p>Premium car rental experience redefined</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="cars.html">Cars</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +91 9056527230</p>
+                    <p><i class="fas fa-envelope"></i> info@luxedrive.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get car ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const carId = urlParams.get('id');
+
+        // Load car details
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCarDetails(carId);
+            
+            // Book now button functionality
+            document.getElementById('book-now-btn').addEventListener('click', function() {
+                window.location.href = `booking.html?car=${carId}`;
+            });
+        });
+
+        function loadCarDetails(carId) {
+            // Car data (in a real application, this would come from an API)
+            const cars = {
+                '1': {
+                    name: 'Mercedes-Benz S-Class',
+                    price: 299,
+                    images: [
+                        'merc-s.jpg',
+                        'merc-s.avif',
+                        'merc-ss.jpg'
+                    ],
+                    description: 'Experience the pinnacle of luxury with the Mercedes-Benz S-Class. This flagship sedan combines cutting-edge technology, supreme comfort, and unparalleled elegance.',
+                    specs: {
+                        'Engine': 'V8 Biturbo',
+                        'Power': '630 HP',
+                        'Acceleration': '0-60 mph in 3.4s',
+                        'Top Speed': '155 mph',
+                        'Transmission': '9G-TRONIC',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Massage seats with ventilation',
+                        'Burmester 3D surround sound',
+                        'Ambient lighting with 64 colors',
+                        'Active Body Control suspension',
+                        'ENERGIZING comfort control',
+                        'Wireless phone charging'
+                    ]
+                },
+                '2': {
+                    name: 'BMW 7 Series',
+                    price: 279,
+                    images: [
+                        'bmw-7.avif',
+                        'bmw-7.jpg',
+                        'bmw-7s.jpg'
+                    ],
+                    description: 'The BMW 7 Series represents the ultimate driving machine in luxury sedan form, offering innovative technology and dynamic performance.',
+                    specs: {
+                        'Engine': 'Twin-turbo V8',
+                        'Power': '523 HP',
+                        'Acceleration': '0-60 mph in 4.0s',
+                        'Top Speed': '155 mph',
+                        'Transmission': '8-Speed Automatic',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Executive lounge seating',
+                        'Bowers & Wilkins sound system',
+                        'Gesture control',
+                        'Air suspension',
+                        'Laser headlights',
+                        'Panoramic sunroof'
+                    ]
+                },
+                '3': {
+                    name: 'Audi A8',
+                    price: 259,
+                    images: [
+                        'audi-a8.avif',
+                        'audi-a8.jpg',
+                        'audi.jpg'
+                    ],
+                    description: 'The Audi A8 delivers sophisticated luxury with advanced quattro all-wheel drive and cutting-edge autonomous driving features.',
+                    specs: {
+                        'Engine': 'TFSI V6',
+                        'Power': '340 HP',
+                        'Acceleration': '0-60 mph in 5.6s',
+                        'Top Speed': '155 mph',
+                        'Transmission': 'tiptronic',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'quattro all-wheel drive',
+                        'Bang & Olufsen 3D sound',
+                        'Matrix LED headlights',
+                        'Adaptive air suspension',
+                        'Traffic jam pilot',
+                        'Relaxation seat package'
+                    ]
+                },
+                '4': {
+                    name: 'Porsche Panamera',
+                    price: 349,
+                    images: [
+                        'porsche.avif',
+                        'porsche1.avif',
+                        'porsche.webp'
+                    ],
+                    description: 'The Porsche Panamera combines sports car performance with luxury sedan comfort, delivering an uncompromising driving experience.',
+                    specs: {
+                        'Engine': 'Twin-turbo V8',
+                        'Power': '630 HP',
+                        'Acceleration': '0-60 mph in 3.0s',
+                        'Top Speed': '196 mph',
+                        'Transmission': 'PDK',
+                        'Seating': '4 passengers'
+                    },
+                    features: [
+                        'Sport Chrono Package',
+                        'Bose surround sound',
+                        'Adaptive air suspension',
+                        'Porsche Communication Management',
+                        'Lane Keep Assist',
+                        'Panoramic roof system'
+                    ]
+                },
+                '5': {
+                    name: 'Jaguar XJ',
+                    price: 239,
+                    images: [
+                        'jag.jpg',
+                        'jag1.jpg',
+                        'jag2.jpg'
+                    ],
+                    description: 'The Jaguar XJ embodies British luxury with its elegant design, refined interior, and dynamic performance capabilities.',
+                    specs: {
+                        'Engine': 'Supercharged V8',
+                        'Power': '470 HP',
+                        'Acceleration': '0-60 mph in 4.9s',
+                        'Top Speed': '155 mph',
+                        'Transmission': '8-Speed Automatic',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Windsor leather seats',
+                        'Meridian sound system',
+                        'Adaptive dynamics',
+                        'InControl Touch Pro',
+                        'Blind spot assist',
+                        'Configurable mood lighting'
+                    ]
+                },
+                '6': {
+                    name: 'Bentley Flying Spur',
+                    price: 599,
+                    images: [
+                        'bentley.jpg',
+                        'bentley2.jpg',
+                        'bentley1.jpg'
+                    ],
+                    description: 'The Bentley Flying Spur represents the absolute pinnacle of luxury motoring with handcrafted excellence and unparalleled refinement.',
+                    specs: {
+                        'Engine': 'W12 Twin-turbo',
+                        'Power': '626 HP',
+                        'Acceleration': '0-60 mph in 3.7s',
+                        'Top Speed': '207 mph',
+                        'Transmission': '8-Speed Dual Clutch',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Hand-stitched leather interior',
+                        'Naim for Bentley audio',
+                        'Adaptive air suspension',
+                        'Rotating display',
+                        'Wellness seating',
+                        'Mulliner driving specification'
+                    ]
+                },
+                '7': {
+                    name: 'Rolls-Royce Ghost',
+                    price: 799,
+                    images: [
+                        'RR.jpg',
+                        'RR1.jpg',
+                        'RR2.jpg'
+                    ],
+                    description: 'The Rolls-Royce Ghost offers the ultimate in luxury and prestige, with bespoke craftsmanship and effortless performance.',
+                    specs: {
+                        'Engine': 'Twin-turbo V12',
+                        'Power': '563 HP',
+                        'Acceleration': '0-60 mph in 4.6s',
+                        'Top Speed': '155 mph',
+                        'Transmission': '8-Speed Automatic',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Starlight headliner',
+                        'Bespoke audio system',
+                        'Magic carpet ride',
+                        'Spirit of Ecstasy',
+                        'Champagne cooler',
+                        'Massage seats'
+                    ]
+                },
+                '8': {
+                    name: 'Maserati Quattroporte',
+                    price: 319,
+                    images: [
+                        'maserati.jpg',
+                        'maserati1.jpg',
+                        'maserati2.jpg'
+                    ],
+                    description: 'The Maserati Quattroporte combines Italian passion with luxury, offering a unique blend of performance and elegance.',
+                    specs: {
+                        'Engine': 'Twin-turbo V6',
+                        'Power': '424 HP',
+                        'Acceleration': '0-60 mph in 4.8s',
+                        'Top Speed': '177 mph',
+                        'Transmission': '8-Speed Automatic',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Italian leather interior',
+                        'Harman Kardon premium audio',
+                        'Skyhook suspension',
+                        'Maserati Touch Control Plus',
+                        'Blind spot monitoring',
+                        'Heated and ventilated seats'
+                    ]
+                },
+                '9': {
+                    name: 'Lexus LS',
+                    price: 229,
+                    images: [
+                        'lexus.png',
+                        'lexus.jpg',
+                        'lexus1.jpg'
+                    ],
+                    description: 'The Lexus LS delivers Japanese precision and luxury with hybrid efficiency and advanced safety technologies.',
+                    specs: {
+                        'Engine': 'V6 Hybrid',
+                        'Power': '354 HP',
+                        'Acceleration': '0-60 mph in 5.2s',
+                        'Top Speed': '136 mph',
+                        'Transmission': 'CVT',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Kiriko glass trim',
+                        'Mark Levinson audio',
+                        'Air suspension',
+                        'Lexus Safety System+',
+                        'Shiatsu massage seats',
+                        'Panoramic view monitor'
+                    ]
+                },
+                '10': {
+                    name: 'Genesis G90',
+                    price: 199,
+                    images: [
+                        'genesis.avif',
+                        'genesis.jpg',
+                        'genesis1.jpg'
+                    ],
+                    description: 'The Genesis G90 offers exceptional value in the luxury segment with premium features and refined driving dynamics.',
+                    specs: {
+                        'Engine': 'Twin-turbo V6',
+                        'Power': '365 HP',
+                        'Acceleration': '0-60 mph in 5.1s',
+                        'Top Speed': '149 mph',
+                        'Transmission': '8-Speed Automatic',
+                        'Seating': '5 passengers'
+                    },
+                    features: [
+                        'Nappa leather interior',
+                        'Lexicon premium audio',
+                        'Electronic air suspension',
+                        'Genesis Connected Services',
+                        'Ergo motion seats',
+                        'Head-up display'
+                    ]
+                }
+            };
+
+            const car = cars[carId];
+            if (car) {
+                document.getElementById('car-title').textContent = car.name;
+                document.getElementById('car-price').textContent = `$${car.price}/day`;
+                document.getElementById('car-description').textContent = car.description;
+
+                // Load main image
+                document.getElementById('main-car-image').src = car.images[0];
+                document.getElementById('main-car-image').alt = car.name;
+
+                // Load thumbnails
+                const thumbnailsContainer = document.getElementById('thumbnails');
+                car.images.forEach((image, index) => {
+                    const thumbnail = document.createElement('img');
+                    thumbnail.src = image;
+                    thumbnail.alt = `${car.name} ${index + 1}`;
+                    thumbnail.classList.add('thumbnail');
+                    if (index === 0) thumbnail.classList.add('active');
+                    
+                    thumbnail.addEventListener('click', function() {
+                        document.getElementById('main-car-image').src = image;
+                        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+                        thumbnail.classList.add('active');
+                    });
+                    
+                    thumbnailsContainer.appendChild(thumbnail);
+                });
+
+                // Load specifications
+                const specsContainer = document.getElementById('specs-grid');
+                Object.entries(car.specs).forEach(([key, value]) => {
+                    const specItem = document.createElement('div');
+                    specItem.className = 'spec-item';
+                    specItem.innerHTML = `
+                        <span class="spec-label">${key}:</span>
+                        <span class="spec-value">${value}</span>
+                    `;
+                    specsContainer.appendChild(specItem);
+                });
+
+                // Load features
+                const featuresContainer = document.getElementById('car-features-list');
+                car.features.forEach(feature => {
+                    const featureItem = document.createElement('li');
+                    featureItem.innerHTML = `<i class="fas fa-check"></i> ${feature}`;
+                    featuresContainer.appendChild(featureItem);
+                });
+            }
+        }
+    </script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

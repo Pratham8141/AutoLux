@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeDrive - Premium Car Rental</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+    <source src="1.mp4" type="video/mp4">
+    
+    Your browser does not support HTML5 video.
+  </video>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>LuxeDrive</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="cars.html">Cars</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero" id="home">
+        <div class="video-background">
+            
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <section id="home" class="home-section">
+     <img src="image1.png" style="width:90vw; max-width:400px; height:auto; margin-left:0; padding-top:5%;" alt="Car Image">
+
+            <h1 class="hero-title">Experience Luxury</h1>
+            <button class="cta-button" id="explore-btn">
+                <span>Explore Now</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Scroll Triggered Text Section -->
+    <section class="luxury-text-section">
+        <div class="container">
+            <h2 class="luxury-text" id="luxury-text">Choose from a wide variety of luxury cars</h2>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Premium Fleet</h3>
+                    <p>Hand-picked luxury vehicles from the world's most prestigious brands</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Concierge Service</h3>
+                    <p>24/7 dedicated support and white-glove service experience</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Full Coverage</h3>
+                    <p>Comprehensive insurance and roadside assistance included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Premium Services</h2>
+                <p class="section-subtitle">Experience luxury beyond the vehicle</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Professional Chauffeur</h3>
+                    <p>Experienced and discreet drivers for your comfort and convenience</p>
+                    <div class="service-price">Starting at $150/day</div>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h3>Premium Insurance</h3>
+                    <p>Comprehensive coverage for peace of mind during your rental</p>
+                    <div class="service-price">Starting at $75/day</div>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>GPS Navigation</h3>
+                    <p>Advanced navigation system with real-time traffic updates</p>
+                    <div class="service-price">Starting at $25/day</div>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>Mobile WiFi</h3>
+                    <p>High-speed internet hotspot for connectivity on the go</p>
+                    <div class="service-price">Starting at $35/day</div>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Airport Delivery</h3>
+                    <p>Convenient pickup and drop-off at major airports</p>
+                    <div class="service-price">Starting at $100</div>
+                </div>
+                <div class="service-card fade-in-on-scroll">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock assistance and roadside support</p>
+                    <div class="service-price">Included</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Ready to experience luxury? Contact us today</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item fade-in-on-scroll">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+91 9056527230</p>
+                            <small>Available 24/7</small>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-in-on-scroll">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@luxedrive.com</p>
+                            <small>Response within 1 hour</small>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-in-on-scroll">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>123 Luxury Avenue<br>Premium District, PD 12345</p>
+                            <small>Downtown showroom</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="contact-name" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="contact-email" name="email" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="contact-phone" name="phone" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <select id="contact-subject" name="subject" required>
+                                <option value="" style="color:black">Select Subject</option>
+                                <option value="rental" style="color:black">Car Rental Inquiry</option>
+                                <option value="chauffeur"style="color:black">Chauffeur Service</option>
+                                <option value="corporate"style="color:black">Corporate Packages</option>
+                                <option value="support"style="color:black">Customer Support</option>
+                                <option value="other"style="color:black">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contact-message" name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="contact-submit-btn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LuxeDrive</h3>
+                    <p>Premium car rental experience redefined</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#cars">Cars</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +91 9056527230</p>
+                    <p><i class="fas fa-envelope"></i> info@luxedrive.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://wbaspgctkdubokrhlisl.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndiYXNwZ2N0a2R1Ym9rcmhsaXNsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3MDg2MjYsImV4cCI6MjA3NzI4NDYyNn0.GpPJUMyzmTLwexKhWQ89NIM9geV3yX-J28BHM6nFurw";
+  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // Check if user is logged in
+  supabase.auth.getSession().then(({ data }) => {
+    if (!data.session) {
+      // Not logged in → redirect to login page
+      window.location.href = "login.html";
+    }
+  });
+</script>
+
+</body>
+</html>

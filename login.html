@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Car Booking - Login</title>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url('car-bg.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-shadow: 0 0 5px black;
+    }
+    button {
+      background-color: #fff;
+      color: #333;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome to Luxury Car Booking</h1>
+  <button id="login-btn">Login with Google</button>
+
+  <script>
+    // Replace with your actual Supabase credentials
+    const SUPABASE_URL = "https://YOUR_PROJECT_URL.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_ANON_PUBLIC_KEY";
+
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById("login-btn").addEventListener("click", async () => {
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+      });
+
+      if (error) {
+        alert("Login failed: " + error.message);
+      } else {
+        console.log("Redirecting to Google login...");
+      }
+    });
+
+    // If already logged in, redirect to index.html automatically
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        window.location.href = "index.html";
+      }
+    });
+
+    // Listen for successful login after redirect
+    supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN") {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
+</body>
+</html>
